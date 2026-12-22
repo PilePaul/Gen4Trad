@@ -2,7 +2,7 @@
 
 Outil web, hors ligne, pour traduire, réparer et vérifier des romhacks Pokémon DS de 4e génération (Platine, HeartGold / SoulSilver, et leurs romhacks).
 
-**Utiliser l'outil :** ouvre la page GitHub Pages de ce dépôt, ou télécharge `index.html` et ouvre-le dans ton navigateur.
+**Utiliser l'outil :** ouvre la page GitHub Pages de ce dépôt : https://pilepaul.github.io/Gen4Trad/ , ou télécharge `index.html` et ouvre-le dans ton navigateur.
 
 ## Fonctions
 - Édition des textes par banque, avec alertes de mise en page (largeur, retours à la ligne, majuscules accentuées, etc.)
