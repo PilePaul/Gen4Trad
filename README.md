@@ -26,10 +26,5 @@ Outil web, hors ligne, pour traduire, réparer et vérifier des romhacks Pokémo
 - Les corrections n'ont pas toutes été testées en jeu : vérifie les patchs sur une copie.
 - Reconnaissance officielle : Platine USA/FR et HeartGold USA/FR uniquement.
 
-## Publier avec GitHub Pages
-1. Crée un dépôt public, ajoute ces fichiers à la racine (dont `index.html` et `.nojekyll`).
-2. Settings → Pages → Source : « Deploy from a branch », branche `main`, dossier `/ (root)`.
-3. L'adresse apparaît après une minute : `https://<pseudo>.github.io/<dépôt>/`.
-
 ## Licence
 MIT (voir `LICENSE`). Polices Inter et JetBrains Mono sous SIL OFL 1.1.
