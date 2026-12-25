@@ -13,7 +13,7 @@ Un seul fichier, aucune installation, aucune ROM envoyée nulle part.
 ![Génération](https://img.shields.io/badge/Pok%C3%A9mon-g%C3%A9n%C3%A9ration%204-c4502a?style=flat-square)
 ![Langue](https://img.shields.io/badge/interface-fran%C3%A7ais-2b2420?style=flat-square)
 
-**[Ouvrir l'outil](https://PilePaul.github.io/gen4trad/)** · [Démarrer](#démarrer-en-trois-étapes) · [Fonctions](#ce-que-fait-gen4trad) · [Limites](#limites-connues)
+**[Ouvrir l'outil](https://pilepaul.github.io/gen4trad/)** · [Démarrer](#démarrer-en-trois-étapes) · [Fonctions](#ce-que-fait-gen4trad) · [Limites](#limites-connues)
 
 <br>
 
@@ -97,10 +97,6 @@ Gen4Trad est un outil jeune. Honnêtement :
 - Le **lancement d'une ligne dans l'émulateur** et les états de sauvegarde n'ont pas été validés sur un vrai émulateur. Le mode « un état pour toutes les lignes » (la Wii de la chambre du joueur sert de script porteur) existe pour Platine et pour HeartGold/SoulSilver ; sur HeartGold il repose sur la décompilation `pokeheartgold` et n'a été vérifié que sur les fichiers de ROM, pas en jeu.
 - La reconnaissance « officielle ou romhack » ne couvre que Platine et HeartGold, versions USA et France.
 - Les commandes de script ajoutées par une romhack ne sont pas toutes connues : leurs scripts sont alors contrôlés de façon plus prudente.
-
-## Publier ta propre copie
-
-Le projet est un seul fichier HTML : copie `index.html` à la racine d'un dépôt, puis **Settings → Pages → Deploy from a branch** (`main`, dossier racine). Remplace `PilePaul` dans les liens de ce README par ton pseudo.
 
 ## Remerciements
 
