@@ -1178,6 +1178,17 @@ button.hm-tool:hover { border-color: var(--accent); transform: translateY(-1px);
     return { seed, entries };
   }
 
+  /* Noms de dresseurs : le jeu lit ces chaînes dans un tampon de 8 caractères. Au-delà de 7 caractères, seul le format compressé (0xF100, 9 bits par caractère) tient dans le tampon ; sinon le nom s'affiche en « ???? » en combat. Renvoie null si la chaîne ne peut pas être compressée. */
+  function compressName(words) {
+    if (!words.length || words[words.length - 1] !== 0xFFFF || words[0] === 0xF100) return null;
+    const ch = words.slice(0, -1);
+    if (ch.some((c) => c > 0x1FE)) return null;
+    const bits = []; ch.forEach((c) => { for (let b = 0; b < 9; b++) bits.push((c >> b) & 1); });
+    const out = [0xF100];
+    for (let w = 0; w < Math.ceil(bits.length / 15); w++) { let v = 0; for (let b = 0; b < 15; b++) { const x = bits[w * 15 + b]; v |= ((x === undefined ? 1 : x) << b); } out.push(v); }
+    out.push(0xFFFF); return out;
+  }
+
   function encodeBank(seed, wordLists) {
     const count = wordLists.length;
     let total = 4 + count * 8;
@@ -1391,7 +1402,7 @@ button.hm-tool:hover { border-color: var(--accent); transform: translateY(-1px);
   }
 
   root.GenIV = {
-    CM, REV, wordsToText, textToWords, decodeBank, encodeBank, parseNarc, narcLayout, buildNarc, isNarc,
+    CM, REV, wordsToText, textToWords, decodeBank, encodeBank, compressName, parseNarc, narcLayout, buildNarc, isNarc,
     parseNds, findTextNarc, narcCandidates, identify, GAMES, replaceFile, crc16, TEXT_PATHS,
   };
   if (typeof module !== 'undefined') module.exports = root.GenIV;
@@ -2998,6 +3009,12 @@ button.hm-tool:hover { border-color: var(--accent); transform: translateY(-1px);
         if (A.narc.files.length !== h.narc.files.length) add('blocking', null, 'nombre de banques différent de l\'original (' + h.narc.files.length + ' contre ' + A.narc.files.length + ')');
         h.banks.forEach((bk, b) => { const a = A.banks[b]; if (bk && a && a.entries.length !== bk.entries.length) add('blocking', b, 'nombre de lignes différent de l\'original (' + bk.entries.length + ' contre ' + a.entries.length + ')'); });
       }
+      if (A) h.banks.forEach((bk, b) => {
+        const a = A.banks[b]; if (!bk || !a) return;
+        let n = 0, long = 0;
+        bk.entries.forEach((e, i) => { const x = a.entries[i]; if (x && x.compressed && !e.compressed) { n++; if (e.words.length - 1 > 7) long++; } });
+        if (n) add(long ? 'fix' : 'review', b, n + ' nom(s) de dresseurs ne sont pas au format compressé de l\'original' + (long ? ' (dont ' + long + ' de plus de 7 caractères : le jeu affiche des « ???? » à la place du nom en combat)' : '') + '. L\'export les recompresse automatiquement.');
+      });
       const n = h.banks.filter(Boolean).length;
       return fromIssues(is, n.toLocaleString('fr-FR') + ' banques lues et réécrites à l\'identique' + (A ? ', nombre de lignes conforme à l\'original.' : '.'), A ? '' : 'Sans l\'original (case 2), le nombre de lignes n\'est pas comparé.');
     },
@@ -4106,6 +4123,9 @@ button.hm-tool:hover { border-color: var(--accent); transform: translateY(-1px);
   const BP = G.bps;
   const EX = { res: null, patch: null, srcCrc: 0 };
 
+  /* Les banques de noms de dresseurs sont compressées dans le jeu officiel : on garde ce format à l'export. */
+  const keepPacked = (b, i, words, e) => { const a = S.roms.refA && S.roms.refA.banks[b], x = a && a.entries[i]; if (x && x.compressed && !(e && e.compressed) && words[0] !== 0xF100) return G.compressName(words) || words; return words; };
+
   function buildRom() {
     const h = S.roms.hack, problems = [], changes = new Map();
     let textLines = 0;
@@ -4118,10 +4138,10 @@ button.hm-tool:hover { border-color: var(--accent); transform: translateY(-1px);
       const lists = [];
       for (let i = 0; i < total; i++) {
         const e = bank.entries[i], t = S.tr[key(b, i)];
-        if (t === undefined || t === '') { lists.push(e ? e.words : G.textToWords('...').words); if (!e) touched = true; continue; }
+        if (t === undefined || t === '') { const w0 = e ? e.words : G.textToWords('...').words, w1 = e ? keepPacked(b, i, w0, e) : w0; if (w1 !== w0) touched = true; lists.push(w1); if (!e) touched = true; continue; }
         const r = G.textToWords(t);
         if (r.errors.length) { problems.push('banque ' + b + ', ligne ' + i + ' : ' + r.errors[0]); lists.push(e ? e.words : []); continue; }
-        touched = true; textLines++; lists.push(r.words);
+        touched = true; textLines++; lists.push(keepPacked(b, i, r.words, e));
       }
       return touched ? G.encodeBank(bank.seed, lists) : raw;
     });
@@ -4150,9 +4170,9 @@ button.hm-tool:hover { border-color: var(--accent); transform: translateY(-1px);
       if (!bank) return;
       let touched = false;
       const lists = bank.entries.map((e, i) => {
-        const t = S.tr[key(b, i)]; if (t === undefined || t === '') return e.words;
+        const t = S.tr[key(b, i)]; if (t === undefined || t === '') { const w1 = keepPacked(b, i, e.words, e); if (w1 !== e.words) touched = true; return w1; }
         const r = G.textToWords(t); if (r.errors.length) return e.words;
-        touched = true; return r.words;
+        touched = true; return keepPacked(b, i, r.words, e);
       });
       if (!touched) return;
       const bytes = G.encodeBank(bank.seed, lists), slot = lay[b], room = (slot.size + 3) & ~3;

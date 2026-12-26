@@ -98,6 +98,10 @@ Gen4Trad est un outil jeune. Honnêtement :
 - La reconnaissance « officielle ou romhack » ne couvre que Platine et HeartGold, versions USA et France.
 - Les commandes de script ajoutées par une romhack ne sont pas toutes connues : leurs scripts sont alors contrôlés de façon plus prudente.
 
+## Publier ta propre copie
+
+Le projet est un seul fichier HTML : copie `index.html` à la racine d'un dépôt, puis **Settings → Pages → Deploy from a branch** (`main`, dossier racine). Remplace `PilePaul` dans les liens de ce README par ton pseudo.
+
 ## Remerciements
 
 Les définitions de commandes de script ont été vérifiées à l'aide des décompilations de la communauté [pret](https://github.com/pret) ([pokeplatinum](https://github.com/pret/pokeplatinum) et [pokeheartgold](https://github.com/pret/pokeheartgold)), utilisées comme documentation. Merci aux auteurs des romhacks et aux traducteurs dont le travail a servi de cas d'essai.
@@ -105,3 +109,7 @@ Les définitions de commandes de script ont été vérifiées à l'aide des déc
 ## Licence
 
 [MIT](LICENSE). Les polices Inter et JetBrains Mono embarquées sont sous licence [SIL OFL 1.1](https://openfontlicense.org). Pokémon et les jeux cités sont des marques de leurs propriétaires ; ce projet n'est affilié ni à Nintendo, ni à Game Freak, ni à The Pokémon Company.
+
+
+### Noms de dresseurs
+Le jeu ne lit correctement un nom de dresseur de plus de 7 caractères que s'il est stocké au format compressé de l'original. Gen4Trad signale les noms concernés dans le test « Banques de texte » et les recompresse automatiquement à l'export (si la ROM d'origine est chargée en case 2).
