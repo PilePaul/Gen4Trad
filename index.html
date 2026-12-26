@@ -591,15 +591,23 @@ button.hm-tool:hover { border-color: var(--accent); transform: translateY(-1px);
 .imgbar .barmore > summary { cursor: pointer; width: fit-content; padding: 2px 0; }
 .imgbar .barmore .barrow { margin-top: 6px; }
 @media (max-width: 820px) {
-  .imgbar { position: static; padding: 8px 12px; gap: 6px; }
+  .imgbar { position: sticky; top: 0; padding: 8px 12px; gap: 6px; }
   .imgbar #btnScan { flex: 1 1 auto; }
   .imgbar #imgFilter { flex: 1 1 140px; min-width: 0; }
 }
-@media (min-width: 821px) {
-  .imgbar { transition: padding .15s; }
-  .imgbar.slim { padding: 6px 16px; gap: 6px 12px; }
-  .imgbar.slim .barrow { flex: 1 1 auto; }
-  .imgbar.slim .barmore, .imgbar.slim #imgStat { display: none; }
+.imgbar { transition: padding .15s; }
+.imgbar.slim { padding: 6px 16px; gap: 6px 12px; }
+.imgbar.slim .barrow { flex: 1 1 auto; }
+.imgbar.slim .barmore, .imgbar.slim #imgStat { display: none; }
+@media (max-width: 440px) { .imgbar.slim .sc2 { display: none; } }
+@media (max-width: 374px) { .imgbar.slim .sc1 { display: none; } }
+@media (max-width: 820px) {
+  .imgbar.slim { padding: 6px 12px; gap: 6px 8px; flex-wrap: nowrap; }
+  .imgbar.slim .barsearch { display: none; }
+  .imgbar.slim .barrow { flex-wrap: nowrap; min-width: 0; }
+  .imgbar:not(.slim) .sc1, .imgbar:not(.slim) .sc2 { display: inline; }
+  .imgbar.slim #imgFilter { flex: 0 0 158px; min-width: 0; padding: 6px 4px 6px 8px; font-size: 12.5px; }
+  .imgbar.slim #btnScan { flex: 1 1 0; min-width: 0; padding: 8px 10px; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
 .bar .barrow { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; flex: 1 1 100%; }
 .bar .barrow .search { flex: 1 1 260px; }
@@ -1028,9 +1036,9 @@ button.hm-tool:hover { border-color: var(--accent); transform: translateY(-1px);
   </div>
   <div class="imgview" id="imgView" hidden>
     <div class="imgbar">
-      <div class="barrow"><button class="btn primary" id="btnScan" disabled>Analyser les images de la ROM</button>
+      <div class="barrow"><button class="btn primary" id="btnScan" disabled aria-label="Analyser les images de la ROM">Analyser<span class="sc1"> les images</span><span class="sc2"> de la ROM</span></button>
       <select id="imgFilter" aria-label="Filtre"><option value="text">Texte probable</option><option value="confirmed">Confirmé par les ROM officielles</option><option value="all">Toutes les images</option><option value="marked">À traduire (cochées)</option><option value="edited">Modifiées</option></select></div>
-      <div class="barrow"><input type="search" class="search" id="imgQ" placeholder="Filtrer par chemin…" aria-label="Filtrer par chemin"></div>
+      <div class="barrow barsearch"><input type="search" class="search" id="imgQ" placeholder="Filtrer par chemin…" aria-label="Filtrer par chemin"></div>
       <details class="barmore" id="imgMore"><summary>Réglages et actions</summary><div class="barrow">
         <label>Sensibilité <select id="imgSens" aria-label="Sensibilité"><option value="70">Stricte</option><option value="55" selected>Normale</option><option value="35">Large</option></select></label>
         <label>Zoom <select id="imgZoom"><option>1</option><option>2</option><option>3</option></select></label>
@@ -3850,10 +3858,10 @@ button.hm-tool:hover { border-color: var(--accent); transform: translateY(-1px);
 
   /* ---------- Retour en haut ---------- */
   const TT = { el: null };
-  { const iv = $('#imgView'), ib = iv.querySelector('.imgbar'), em = $('#imgEmpty');
+  { const iv = $('#imgView'), ib = iv.querySelector('.imgbar'), em = $('#imgEmpty'), ap = $('.app');
     /* bandeau réduit : toujours tant qu'aucune image n'est listée (écran d'accueil), puis dès que la liste défile (avec marge pour éviter un va-et-vient quand la réduction supprime elle-même le défilement) */
-    const upd = () => { const t = iv.scrollTop, room = iv.scrollHeight - iv.clientHeight; if (!em.hidden) ib.classList.add('slim'); else if (t > 120 && room > 320) ib.classList.add('slim'); else if (t < 20 || room < 200) ib.classList.remove('slim'); };
-    iv.addEventListener('scroll', upd, { passive: true }); new MutationObserver(upd).observe(em, { attributes: true, attributeFilter: ['hidden'] }); upd(); }
+    const upd = () => { const t = Math.max(iv.scrollTop, ap.scrollTop), room = Math.max(iv.scrollHeight - iv.clientHeight, ap.scrollHeight - ap.clientHeight); if (!em.hidden) ib.classList.add('slim'); else if (t > 120 && room > 320) ib.classList.add('slim'); else if (t < 20 || room < 200) ib.classList.remove('slim'); };
+    iv.addEventListener('scroll', upd, { passive: true }); ap.addEventListener('scroll', upd, { passive: true }); new MutationObserver(upd).observe(em, { attributes: true, attributeFilter: ['hidden'] }); upd(); }
   const TOPS = ['#tableWrap', 'aside', '#banks', '#imgView', '#aiView', '#chkView', '#emuView', '#homeView'];
   document.addEventListener('scroll', (e) => {
     const el = e.target; if (!el || !el.matches || !TOPS.some((s) => el.matches(s))) return;
