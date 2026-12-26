@@ -3850,7 +3850,10 @@ button.hm-tool:hover { border-color: var(--accent); transform: translateY(-1px);
 
   /* ---------- Retour en haut ---------- */
   const TT = { el: null };
-  { const iv = $('#imgView'), ib = iv.querySelector('.imgbar'); if (!iv._slim) iv._slim = 1, iv.addEventListener('scroll', () => { const t = iv.scrollTop; if (t > 120) ib.classList.add('slim'); else if (t < 20) ib.classList.remove('slim'); }, { passive: true }); }
+  { const iv = $('#imgView'), ib = iv.querySelector('.imgbar'), em = $('#imgEmpty');
+    /* bandeau réduit : toujours tant qu'aucune image n'est listée (écran d'accueil), puis dès que la liste défile (avec marge pour éviter un va-et-vient quand la réduction supprime elle-même le défilement) */
+    const upd = () => { const t = iv.scrollTop, room = iv.scrollHeight - iv.clientHeight; if (!em.hidden) ib.classList.add('slim'); else if (t > 120 && room > 320) ib.classList.add('slim'); else if (t < 20 || room < 200) ib.classList.remove('slim'); };
+    iv.addEventListener('scroll', upd, { passive: true }); new MutationObserver(upd).observe(em, { attributes: true, attributeFilter: ['hidden'] }); upd(); }
   const TOPS = ['#tableWrap', 'aside', '#banks', '#imgView', '#aiView', '#chkView', '#emuView', '#homeView'];
   document.addEventListener('scroll', (e) => {
     const el = e.target; if (!el || !el.matches || !TOPS.some((s) => el.matches(s))) return;
