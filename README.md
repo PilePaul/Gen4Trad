@@ -13,7 +13,11 @@ Un seul fichier, aucune installation, aucune ROM envoyée nulle part.
 ![Génération](https://img.shields.io/badge/Pok%C3%A9mon-g%C3%A9n%C3%A9ration%204-c4502a?style=flat-square)
 ![Langue](https://img.shields.io/badge/interface-fran%C3%A7ais-2b2420?style=flat-square)
 
-**[Ouvrir l'outil](https://pilepaul.github.io/Gen4Trad/)** · [Démarrer](#démarrer-en-trois-étapes) · [Fonctions](#ce-que-fait-gen4trad) · [Limites](#limites-connues)
+<a href="https://pilepaul.github.io/Gen4Trad/"><img src="docs/ouvrir.svg" alt="Ouvrir l'outil Gen4Trad" width="320"></a>
+
+<sub>pilepaul.github.io/Gen4Trad : s'ouvre dans ton navigateur, rien à installer</sub>
+
+[Démarrer](#démarrer-en-trois-étapes) · [Fonctions](#ce-que-fait-gen4trad) · [Limites](#limites-connues)
 
 <br>
 
@@ -39,6 +43,8 @@ Traduire une romhack, c'est jongler entre un éditeur de textes, un éditeur d'i
 ### Textes
 Édition ligne à ligne de toutes les banques de texte, avec aperçu des boîtes de dialogue, jauges de largeur et alertes en direct : majuscules accentuées (non affichées par la console), espace avant `?` `!`, ligne trop large, page mal coupée, codes de variables perdus, terme du glossaire non respecté. Recherche dans toutes les banques, états de progression, aide pour passer à la prochaine ligne à traduire.
 
+<p align="center"><img src="docs/textes.png" alt="Onglet Textes" width="820"></p>
+
 **Comparer.** Le bouton « Comparer » affiche côte à côte la romhack, le français officiel et l'anglais, selon les ROM fournies (deux ou trois). Quand une banque officielle n'a pas le même nombre de lignes, les lignes sont associées par alignement, avec un indicateur de fiabilité.
 
 **Remplacer par le français officiel.** Pour des lignes cochées (clic, Maj-clic pour une plage), les lignes affichées ou toute la banque : aperçu avant/après, mise en conformité optionnelle (majuscules sans accent, ponctuation, pages, largeur), lignes aux codes différents ignorées par défaut, et sauvegarde automatique dans Versions avant d'appliquer.
@@ -49,6 +55,8 @@ Traduire une romhack, c'est jongler entre un éditeur de textes, un éditeur d'i
 
 ### Traduction IA
 Traduction par lots avec le modèle de ton choix : **Anthropic, OpenAI, Gemini, Mistral, OpenRouter, Groq**, un modèle local ou tout service compatible. Les codes du jeu sont protégés, un glossaire et des exemples officiels sont ajoutés au prompt, et chaque ligne traduite est marquée « IA à relire ». Ta clé API reste dans ton navigateur.
+
+<p align="center"><img src="docs/traduction-ia.png" alt="Onglet Traduction IA" width="820"></p>
 
 ### Vérification
 Deux boutons, deux questions.
@@ -63,13 +71,25 @@ Aucun test ne lance le jeu : l'onglet Test sert à vérifier les scènes en situ
 ### Images
 Liste des images susceptibles de contenir du texte, remplacement une par une ou en bloc par la version officielle française.
 
+<p align="center"><img src="docs/images.png" alt="Onglet Images" width="820"></p>
+
 ### Relecture et projet
 Relecture assistée (ligne par ligne, avec correction automatique), versions comparables avec restauration d'une ligne ou de tout, sauvegarde complète du projet (traductions, glossaire, réglages).
+
+<table align="center"><tr>
+<td align="center"><img src="docs/relecture.png" alt="Relecture assistée" width="560"><br><sub>Relecture assistée</sub></td>
+<td align="center"><img src="docs/projet.png" alt="Menu Projet" width="250"><br><sub>Menu Projet</sub></td>
+</tr></table>
 
 ### Test en jeu
 Émulateur intégré (EmulatorJS) pour lancer ta ROM, retrouver à l'écran la ligne en cause, ou **lancer n'importe quelle ligne** à partir d'un seul état de sauvegarde (Platine, HeartGold, SoulSilver et leurs romhacks).
 
 <p align="center"><img src="docs/test.png" alt="Onglet Test" width="820"></p>
+
+### Thèmes
+Six palettes, chacune en clair et en sombre. Par défaut, Gen4Trad choisit celle du jeu chargé : Diamant, Perle, Platine, HeartGold ou SoulSilver ; la palette « Chaleureux » sert quand aucun jeu n'est reconnu. Le bouton palette, en haut à droite, permet de forcer la palette et le mode (automatique, clair ou sombre).
+
+<p align="center"><img src="docs/themes.png" alt="Les six palettes de Gen4Trad, en clair et en sombre" width="820"></p>
 
 ## Démarrer en trois étapes
 

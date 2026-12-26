@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="68" viewBox="0 0 360 68" role="img" aria-label="Ouvrir l'outil Gen4Trad">
+  <rect x="2" y="6" width="356" height="60" rx="16" fill="#8f3416"/>
+  <rect x="2" y="2" width="356" height="60" rx="16" fill="#c4502a"/>
+  <rect x="2.75" y="2.75" width="354.5" height="58.5" rx="15.5" fill="none" stroke="#e0744d" stroke-width="1.5"/>
+  <polygon points="42,22 42,42 58,32" fill="#fff"/>
+  <text x="74" y="40" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="24" font-weight="700" fill="#fff">Ouvrir l'outil</text>
+  <text x="300" y="40" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="24" font-weight="700" fill="#fff">→</text>
+</svg>
