@@ -595,6 +595,12 @@ button.hm-tool:hover { border-color: var(--accent); transform: translateY(-1px);
   .imgbar #btnScan { flex: 1 1 auto; }
   .imgbar #imgFilter { flex: 1 1 140px; min-width: 0; }
 }
+@media (min-width: 821px) {
+  .imgbar { transition: padding .15s; }
+  .imgbar.slim { padding: 6px 16px; gap: 6px 12px; }
+  .imgbar.slim .barrow { flex: 1 1 auto; }
+  .imgbar.slim .barmore, .imgbar.slim #imgStat { display: none; }
+}
 .bar .barrow { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; flex: 1 1 100%; }
 .bar .barrow .search { flex: 1 1 260px; }
 .bar .barsel2 { gap: 8px 10px; }
@@ -3844,6 +3850,7 @@ button.hm-tool:hover { border-color: var(--accent); transform: translateY(-1px);
 
   /* ---------- Retour en haut ---------- */
   const TT = { el: null };
+  { const iv = $('#imgView'), ib = iv.querySelector('.imgbar'); if (!iv._slim) iv._slim = 1, iv.addEventListener('scroll', () => { const t = iv.scrollTop; if (t > 120) ib.classList.add('slim'); else if (t < 20) ib.classList.remove('slim'); }, { passive: true }); }
   const TOPS = ['#tableWrap', 'aside', '#banks', '#imgView', '#aiView', '#chkView', '#emuView', '#homeView'];
   document.addEventListener('scroll', (e) => {
     const el = e.target; if (!el || !el.matches || !TOPS.some((s) => el.matches(s))) return;
