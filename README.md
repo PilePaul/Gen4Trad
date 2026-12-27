@@ -13,7 +13,7 @@ Un seul fichier, aucune installation, aucune ROM envoyée nulle part.
 ![Génération](https://img.shields.io/badge/Pok%C3%A9mon-g%C3%A9n%C3%A9ration%204-c4502a?style=flat-square)
 ![Langue](https://img.shields.io/badge/interface-fran%C3%A7ais-2b2420?style=flat-square)
 
-<a href="https://pilepaul.github.io/Gen4Trad/"><img alt="Ouvrir l'outil Gen4Trad" width="320"></a>
+<a href="https://pilepaul.github.io/Gen4Trad/"><img src="docs/ouvrir.svg" alt="Ouvrir l'outil Gen4Trad" width="320"></a>
 
 <sub>(pilepaul.github.io/Gen4Trad : s'ouvre dans ton navigateur, rien à installer)</sub>
 
