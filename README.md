@@ -15,7 +15,7 @@ Un seul fichier, aucune installation, aucune ROM envoyée nulle part.
 
 <a href="https://pilepaul.github.io/Gen4Trad/"><img src="docs/ouvrir.svg" alt="Ouvrir l'outil Gen4Trad" width="320"></a>
 
-<sub>pilepaul.github.io/Gen4Trad : s'ouvre dans ton navigateur, rien à installer</sub>
+<sub>(pilepaul.github.io/Gen4Trad : s'ouvre dans ton navigateur, rien à installer)</sub>
 
 [Démarrer](#démarrer-en-trois-étapes) · [Fonctions](#ce-que-fait-gen4trad) · [Limites](#limites-connues)
 
@@ -63,6 +63,8 @@ Deux boutons, deux questions.
 
 - **Vérifier les textes** : typographie, pages mal coupées, largeur réelle des lignes (police lue dans la ROM), phrases traduites de plusieurs façons, et textes restés en anglais, dialogues comme menus. Corrections automatiques sûres, et reprise des textes officiels (mis en conformité) quand tu fournis les ROM officielles.
 - **Lancer les tests d'intégrité** : neuf tests au choix (tous cochés par défaut) qui disent si la romhack tient debout, ou pourquoi elle ne tient pas : en-tête et fichiers de la ROM, banques de texte, codes, scripts du jeu (désassemblés, messages appelés vérifiés), table des zones, images, génération de la ROM puis relecture, et patch BPS rejoué sur ta romhack. Un verdict clair, test par test, avec les lignes en cause.
+
+**Noms de dresseurs.** Le jeu ne lit correctement un nom de dresseur de plus de 7 caractères que s'il est stocké au format compressé de l'original. Gen4Trad signale les noms concernés dans le test « Banques de texte » et les recompresse automatiquement à l'export (si la ROM d'origine est chargée en case 2).
 
 Aucun test ne lance le jeu : l'onglet Test sert à vérifier les scènes en situation.
 
@@ -129,7 +131,3 @@ Les définitions de commandes de script ont été vérifiées à l'aide des déc
 ## Licence
 
 [MIT](LICENSE). Les polices Inter et JetBrains Mono embarquées sont sous licence [SIL OFL 1.1](https://openfontlicense.org). Pokémon et les jeux cités sont des marques de leurs propriétaires ; ce projet n'est affilié ni à Nintendo, ni à Game Freak, ni à The Pokémon Company.
-
-
-### Noms de dresseurs
-Le jeu ne lit correctement un nom de dresseur de plus de 7 caractères que s'il est stocké au format compressé de l'original. Gen4Trad signale les noms concernés dans le test « Banques de texte » et les recompresse automatiquement à l'export (si la ROM d'origine est chargée en case 2).
